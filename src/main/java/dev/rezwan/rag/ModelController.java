@@ -18,8 +18,8 @@ public class ModelController {
     }
 
     @GetMapping("rag/models")
-    public String faq(@RequestParam(value = "message", defaultValue =  "Give me a list of all the models from openAI")
+    public Models faq(@RequestParam(value = "message", defaultValue =  "Give me a list of all the models from openAI")
                       String message){
-        return chatClient.prompt().user(message).call().content();
+        return chatClient.prompt().user(message).call().entity(Models.class);
     }
 }
